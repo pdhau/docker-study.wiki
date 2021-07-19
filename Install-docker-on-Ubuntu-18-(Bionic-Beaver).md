@@ -11,12 +11,12 @@ Go to https://download.docker.com/linux/ubuntu/dists/bionic/pool/stable/amd64/ a
 
 And install them
 ```
-sudo dpkg -i ./docker-ce_20.10.7~3-0~ubuntu-bionic_amd64.deb ./docker-ce-cli_20.10.7~3-0~ubuntu-bionic_amd64.deb ./containerd.io_1.4.6-1_amd64.deb
+$ sudo dpkg -i ./docker-ce_20.10.7~3-0~ubuntu-bionic_amd64.deb ./docker-ce-cli_20.10.7~3-0~ubuntu-bionic_amd64.deb ./containerd.io_1.4.6-1_amd64.deb
 ```
 
 # Verify that Docker Engine is installed correctly
 ```
-sudo docker run hello-world
+$ sudo docker run hello-world
 ```
 
 # Troubleshoot
@@ -24,5 +24,22 @@ sudo docker run hello-world
 # docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
 # See 'docker run --help'.
 
-sudo service docker start
+$ sudo service docker start
+```
+
+# Manage Docker as a non-root user
+1. Create the docker group
+```
+$ sudo groupadd docker
+```
+
+2. Add your user to the docker group
+```
+ sudo usermod -aG docker $USER
+```
+
+3. Log out and log back
+4. Verify that you can run docker commands without `sudo`
+```
+$ docker run hello-world
 ```
